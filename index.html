@@ -558,6 +558,18 @@
   /* écran d'entrée et pied de page : l'arche, motif du site */
   .gate-box { animation: fade 1.2s .1s both; }
   .gate-box::before { content: ""; display: block; width: 54px; height: 74px; margin: 0 auto 1.6rem; border: 1px solid var(--or-fonce); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: .8; }
+  /* écran du code : tout tient dans l'écran, le champ est visible sans défiler */
+  .gate { padding-block: clamp(.75rem, 3vh, 1.5rem); }
+  .gate-box { display: block; }
+  .gate-mono, .gate-msg { margin: 0; }
+  .gate-box::before { width: 40px; height: 54px; margin-bottom: clamp(.6rem, 2vh, 1.2rem); }
+  .gate-mono { font-size: clamp(1.2rem, 3vh, 1.6rem); }
+  .gate-names { font-size: clamp(2.4rem, min(9vw, 8vh), 4rem); margin-top: clamp(.6rem, 2vh, 1.2rem); }
+  .gate-date { margin-top: clamp(.6rem, 1.6vh, 1rem); }
+  .gate-box label { margin: clamp(1.2rem, 4vh, 2.2rem) 0 .8rem; font-size: clamp(1.05rem, 2.6vh, 1.3rem); }
+  .gate-box input { padding: .9rem; }
+  .gate-box .btn { margin-top: .8rem; padding-block: .95rem; }
+  .gate-msg { margin-top: .7rem; }
   footer::before { content: ""; display: block; width: 38px; height: 52px; margin: 0 auto 1.8rem; border: 1px solid var(--or); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: .85; }
 
   /* apparition douce au défilement (activée par le script, désactivée si mouvement réduit) */
