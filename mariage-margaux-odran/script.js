@@ -175,6 +175,7 @@ form.addEventListener("submit", async (e) => {
     }
 
     form.reset();
+    { const im = $("invite-mairie"); if (im) im.value = document.getElementById("mairie-on") ? "Oui" : "Non"; }
     say("Merci, votre réponse est bien enregistrée.", "ok");
   } catch (err) {
     say("Votre réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.", "err");
@@ -187,7 +188,10 @@ form.addEventListener("submit", async (e) => {
 /* ============ Accès au site par code ============
    Le code ouvre le site ET déchiffre l'IBAN (AES-256-GCM). L'IBAN n'est donc
    écrit en clair nulle part dans les fichiers. Le code n'est pas écrit non plus. */
-const IBAN_BLOB = "AZblQXmcH7IOPRftKlXCxWPd4KfxkeNhJoPgjvrM+KtWIX+STDpqb5bUyBcmc5d/tlDj0Uke1yrJ/CubjZvbeRdlNNCz23/gR4Whc5e4CoZP2H8C39EUs1E=";
+const IBAN_BLOBS = [
+  "ZMijWmmlfmslxIHfgYVx137EbwW6a/XFBeWft/qBPnWkmqAL8k8+1sZO+rmQ+k23iwhsnu5AJABxrNWz/ByQZRbvx0eV3apIb0eaPXsORI89YeTLo25Abv5fZ/N1wHD9uljoBI+x86+Cf5Hdld4TvHCKkGXKnntEwRr8IuEpZJLz9kf2mdyNuA1Oztka5NuZZ63SugckyHzHYr/26NlPrPN2tCrMP+JZAQeSX+YJ5MgpgUaC2laOVWxkvONP2AqKwLolBdy7m5o3uq15jPh+5UK+XU5UlI0eS32vMUMGSUFQEudJpCLPZUoVUanPuWs3M5mG3FQo3mx94SkfBplPo9rvPOx2OWqbrrU/A6fI31rJu6TLL8sC3HSFG38pikhLL6w/oV8pCCuBRcPbvhoMXDRCN1pOByZH9YTM8cZCRu3mK6yFUaV/fxB4aATzUWpTWiqBk9QTeaEjbm1V8+NVqEgIwk63NUTBD15RObz1qlVnG+6zSyhqyawMQQpdEC5yxw08OLyQ0ucdfyCHS95+itVEpdi4k14R7r5vAEQp/uYiriD3cvBZamZFyHnxoKlxLRWsGAG2yxgc6VXpkEYarBjzIv1hcsgyL5KqCR5ipa+qgVmDg1KzAyi/G955cyMEdilvvVvGQKNxWrEralKvBu3+coybOqRiSgcDMVLSfeC8sTCFgi7ORZU3gbJkbMqb7b32coEnC6urkKnyNb/A7qI4EJHcceiCx5FnhWIuaGC6KKrLGLBIfvJSFX6aHgx3cURY5nhlEbTMqXguqNhbKBme8bvxEIw06ysWUkfTaOfHVDWKm0cGor9Foj7HLQIIMiMVtKGel+u4MMZH8mcj6JPvEUUNw3H/OdJjdR07jW66XNyWLApJT0fTVStnLIw4g4UwEG3qlJ/59v6aGeTKbZyy87gZCsbXPYeqM0TDO8Ex76/RJd2Zg8fbuiAkIjLpwJXVJxCVgyCfptWGN1g/ummcc95+ndZbuqG4jfNawVEwqR4o8VS6NRtLKs+YxUdQoKQ5AlwSLFg6Uxt1IlF/kosKLeqCanmbZlhJKm+00QKw/Qs2GGeNxoHZ7So4un0fGrvOO/P9Nc/A9DMH238CsvgYWVF1+irdYAVlMRdc78MyNagvcZDIH1U0XzKtwZvnA8I7rkN0", // code 1
+  "viQ4WynoExkZf25rH2coOhVGE5UJ9eM2ZJBMoU1CEgakV+XZznGMQh3FdG/Z7b1rcIhPYe4KpHVBYewEXImR4eBFwLbL466U93YfrRfIEWv/06A2X2mUEXIqEFbv7sjUPgnwQ24R5Q=="  // code 2
+];
 
 (() => {
   const html = document.documentElement;
@@ -201,8 +205,8 @@ const IBAN_BLOB = "AZblQXmcH7IOPRftKlXCxWPd4KfxkeNhJoPgjvrM+KtWIX+STDpqb5bUyBcmc
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const norm = (s) => s.trim().toLowerCase();
 
-  async function decrypt(code) {
-    const raw = b64(IBAN_BLOB);
+  async function decryptOne(blob, code) {
+    const raw = b64(blob);
     const salt = raw.slice(0, 16), iv = raw.slice(16, 28), data = raw.slice(28);
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(code)), "PBKDF2", false, ["deriveKey"]);
     const key = await crypto.subtle.deriveKey(
@@ -212,10 +216,25 @@ const IBAN_BLOB = "AZblQXmcH7IOPRftKlXCxWPd4KfxkeNhJoPgjvrM+KtWIX+STDpqb5bUyBcmc
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
     return JSON.parse(new TextDecoder().decode(plain));
   }
+  async function decrypt(code) {
+    for (const blob of IBAN_BLOBS) {
+      try { return await decryptOne(blob, code); } catch (e) {}
+    }
+    throw new Error("code");
+  }
 
   function unlock(d) {
     const el = document.getElementById("iban-iban");
     if (el) el.textContent = d.iban;
+    if (d.mairie && !document.getElementById("mairie-on")) {
+      const steps = document.getElementById("steps"), arcade = document.getElementById("arcade");
+      if (steps) steps.insertAdjacentHTML("afterbegin", d.prog);
+      if (arcade) { arcade.insertAdjacentHTML("afterbegin", d.bay); arcade.classList.add("three"); }
+      const t = document.getElementById("t-lieux"); if (t) t.textContent = "Trois lieux, une belle journée.";
+      const flag = document.createElement("i"); flag.id = "mairie-on"; flag.hidden = true; document.body.appendChild(flag);
+    }
+    const im = document.getElementById("invite-mairie");
+    if (im) im.value = d.mairie ? "Oui" : "Non";
     html.classList.remove("locked");
     const target = location.hash && document.querySelector(location.hash);
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
