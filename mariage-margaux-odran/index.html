@@ -261,7 +261,8 @@
   /* ============ Lieux ============ */
   .places { background: var(--noir); color: var(--ivoire); padding: clamp(5rem, 11vw, 9rem) 0; }
   .places .h2 { max-width: 14ch; }
-  .arcade { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 3rem); margin-top: clamp(3rem, 7vw, 5rem); }
+  .arcade { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 980px; margin-inline: auto; gap: clamp(1.25rem, 3vw, 3rem); margin-top: clamp(3rem, 7vw, 5rem); }
+  @media (min-width: 961px) { .arcade.three { grid-template-columns: repeat(3, 1fr); max-width: none; } }
   .bay {
     display: flex; flex-direction: column;
     border: 1px solid rgba(185,154,99,.75);
@@ -657,6 +658,7 @@
     </div>
 
     <form id="rsvp-form" novalidate>
+      <input type="hidden" name="invite_mairie" id="invite-mairie" value="Non">
       <fieldset id="rsvp-fields">
         <div class="field">
           <label for="nom">Prénom et nom</label>
@@ -761,14 +763,8 @@
       <h2 class="h2" id="t-prog">Le programme de notre journée</h2>
       <p>Les horaires précis seront ajoutés prochainement.</p>
     </div>
-    <ol class="steps">
-      <li>
-        <span class="when">Horaire à venir</span><!-- ex : 15h00 -->
-        <div>
-          <h3>La cérémonie civile</h3>
-          <p>Mairie d’Orléans.</p>
-        </div>
-      </li>
+    <ol class="steps" id="steps">
+      <!-- cérémonie civile : affichée seulement avec le code « mairie » -->
       <li>
         <span class="when">Horaire à venir</span>
         <div>
@@ -806,18 +802,10 @@
   <div class="wrap">
     <div class="places-head">
       <p class="eyebrow">Les lieux</p>
-      <h2 class="h2" id="t-lieux">Trois lieux, une belle journée.</h2>
+      <h2 class="h2" id="t-lieux">Deux lieux, une belle journée.</h2>
     </div>
-    <div class="arcade">
-      <article class="bay">
-        <div class="pic"><img src="mairie.jpg" alt="Façade de l'Hôtel de Ville d'Orléans" width="546" height="366" loading="lazy"></div>
-        <div class="txt">
-          <p class="kind">La cérémonie civile</p>
-          <h3>Mairie d’Orléans</h3>
-          <p>Hôtel de Ville</p>
-          <a class="link" href="https://www.google.com/maps/search/?api=1&query=H%C3%B4tel+de+Ville+Orl%C3%A9ans" target="_blank" rel="noopener">Voir l’itinéraire</a>
-        </div>
-      </article>
+    <div class="arcade" id="arcade">
+      <!-- mairie : affichée seulement avec le code « mairie » -->
       <article class="bay">
         <div class="pic"><img src="eglise.jpg" alt="Orgue et nef de l'église Saint-Marceau" width="900" height="600" loading="lazy"></div>
         <div class="txt">
@@ -1010,6 +998,6 @@
 <script src="carte.js?v=1" defer></script>
 <script src="souvenirs-config.js?v=2" defer></script>
 <script src="souvenirs.js?v=2" defer></script>
-<script src="script.js?v=4" defer></script>
+<script src="script.js?v=6" defer></script>
 </body>
 </html>
