@@ -159,6 +159,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     const data = new FormData(form);
+    data.set("invite_mairie", document.getElementById("mairie-on") ? "Oui" : "Non");
     const isGoogle = /script\.google\.com/.test(RSVP_ENDPOINT);
 
     if (isGoogle) {
