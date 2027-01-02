@@ -119,6 +119,8 @@ function toggle(el, show) {
 /* Les questions « accompagné(e) » et « enfants » n'apparaissent que si la personne vient */
 function refresh() {
   const present = form.presence.value === "Oui";
+  toggle($("row-brunch"), present);
+  if ($("row-mairie")) toggle($("row-mairie"), present);
   toggle($("row-accompagne"), present);
   toggle($("row-enfants"), present);
   toggle($("acc-detail"), present && form.accompagne.value === "Oui");
@@ -142,6 +144,14 @@ form.addEventListener("submit", async (e) => {
     return;
   }
   if (form.presence.value === "Oui") {
+    if ($("row-mairie") && !form.mairie.value) {
+      say("Indiquez si vous serez présent(e) à la cérémonie en mairie.", "err");
+      return;
+    }
+    if (!form.brunch.value) {
+      say("Indiquez si vous serez là pour le brunch du lendemain.", "err");
+      return;
+    }
     if (form.accompagne.value === "Oui" && !form.nom_accompagnant.value.trim()) {
       say("Indiquez le nom de la personne qui vous accompagne.", "err");
       form.nom_accompagnant.focus();
@@ -159,6 +169,7 @@ form.addEventListener("submit", async (e) => {
 
   try {
     const data = new FormData(form);
+    data.set("invite_mairie", document.getElementById("mairie-on") ? "Oui" : "Non");
     const isGoogle = /script\.google\.com/.test(RSVP_ENDPOINT);
 
     if (isGoogle) {
@@ -189,7 +200,7 @@ form.addEventListener("submit", async (e) => {
    Le code ouvre le site ET déchiffre l'IBAN (AES-256-GCM). L'IBAN n'est donc
    écrit en clair nulle part dans les fichiers. Le code n'est pas écrit non plus. */
 const IBAN_BLOBS = [
-  "ZMijWmmlfmslxIHfgYVx137EbwW6a/XFBeWft/qBPnWkmqAL8k8+1sZO+rmQ+k23iwhsnu5AJABxrNWz/ByQZRbvx0eV3apIb0eaPXsORI89YeTLo25Abv5fZ/N1wHD9uljoBI+x86+Cf5Hdld4TvHCKkGXKnntEwRr8IuEpZJLz9kf2mdyNuA1Oztka5NuZZ63SugckyHzHYr/26NlPrPN2tCrMP+JZAQeSX+YJ5MgpgUaC2laOVWxkvONP2AqKwLolBdy7m5o3uq15jPh+5UK+XU5UlI0eS32vMUMGSUFQEudJpCLPZUoVUanPuWs3M5mG3FQo3mx94SkfBplPo9rvPOx2OWqbrrU/A6fI31rJu6TLL8sC3HSFG38pikhLL6w/oV8pCCuBRcPbvhoMXDRCN1pOByZH9YTM8cZCRu3mK6yFUaV/fxB4aATzUWpTWiqBk9QTeaEjbm1V8+NVqEgIwk63NUTBD15RObz1qlVnG+6zSyhqyawMQQpdEC5yxw08OLyQ0ucdfyCHS95+itVEpdi4k14R7r5vAEQp/uYiriD3cvBZamZFyHnxoKlxLRWsGAG2yxgc6VXpkEYarBjzIv1hcsgyL5KqCR5ipa+qgVmDg1KzAyi/G955cyMEdilvvVvGQKNxWrEralKvBu3+coybOqRiSgcDMVLSfeC8sTCFgi7ORZU3gbJkbMqb7b32coEnC6urkKnyNb/A7qI4EJHcceiCx5FnhWIuaGC6KKrLGLBIfvJSFX6aHgx3cURY5nhlEbTMqXguqNhbKBme8bvxEIw06ysWUkfTaOfHVDWKm0cGor9Foj7HLQIIMiMVtKGel+u4MMZH8mcj6JPvEUUNw3H/OdJjdR07jW66XNyWLApJT0fTVStnLIw4g4UwEG3qlJ/59v6aGeTKbZyy87gZCsbXPYeqM0TDO8Ex76/RJd2Zg8fbuiAkIjLpwJXVJxCVgyCfptWGN1g/ummcc95+ndZbuqG4jfNawVEwqR4o8VS6NRtLKs+YxUdQoKQ5AlwSLFg6Uxt1IlF/kosKLeqCanmbZlhJKm+00QKw/Qs2GGeNxoHZ7So4un0fGrvOO/P9Nc/A9DMH238CsvgYWVF1+irdYAVlMRdc78MyNagvcZDIH1U0XzKtwZvnA8I7rkN0", // code 1
+  "m+EQ0LVWu/77d8etZEQY6voKClBI0MXLAyejrYJg8u1fzOPN9b8JDoP1oOiHp1YQHeNMZIuyF+yCNjeqANhCbsshyHZslOik4YbwVKFFwSDHbUPUiDZr5XNvqydmI0XVC7T66XX2FwCukv54L51dEVavnp8fOK0uZ3VsrPLa8Bt+DVhOJaBT1MU0tqrC85qVzCFvtHzFQcVJKMt1+WT0/BTQo/8aZUH3v4UOlUfbVrwQyTaIqViADEsQlpyAX+/i4uiJNWsMbLy5gEtcXzrpk93wzAr3y1GePyjrk8R7KSystudTRbD8wtPduKuDd4rjOODO1Yt8l1rCvuGdWb6yy0MOkW3sLGtQpme+Ud0y7xhsU7QduuR48GIzOqtCO6qg3Z9PJI6kpsr9Pk0hG+Idq61vdzFQrwcErAbUhK96/K9Lby9A4ziBWpABbo3bwkV4TunpfLb2i2pTsEYCxaL7oEXr8bOMDZPa2Pl6JDxqAkkf4rCj5owTi8tJGN4K/i5rRiTKPpmxBlpKFgTSfdDSezKBclSESrYuJUDq51wfJsNPYVMtMMBI5Y9Sl99r4XS5LxXVgJa40K66S/grZEMz/Iqiu+VXhjLkw8CSoOUtJzBmiAEJ8RwxxGdbaY/cedESgxFOPzmQr7kqgjp8gvOj596roFI8Lr9bvVw7FV14EfGKe/8N1BYkj8uKUlTx4D5LczchVbK7SxpQz9T7hLp5DWSDe00Du9mDC8EmHj25QqHmybFsCH72JM78KlM+ts4Bh1/I8zWZpd9SmBUz9m3KVIiD5zZr63K4R3hMGDmg0rIKczs9XFuKYs6cX4fW8Xs9mAtRaT52IQM13E1y8mSXdSkhzIG3mhoADz5MVircYnYj9dgPKC5WaQvgcahWy8wr4VFiilQ46UoFAgIPx4HlVlwsrsceFzoP1dNftunvgJ5oXDt6fqvp35I/OVr2Jmoj+J5Y8C57QQaI7zaxW5kzOrjPAQb46vBELmRvMSRMX7Oj9z1e8pFnycBTXoLnRPY8hZ8CZkpO5AqnqENRUyKW0EsF4jPYLjyULskiv3ehf3iL/RI+Qt/mkx1sApfBVbLaQREOosLOKg7M1xUtsIcfWvIYfzWK8A6wggpPfiMGaOys40pmB+Fe+tJV6mIjhTr1u8Iu/50fOmViZBAv40Rw6jIAHpwkVlOVV747BDdlMRhKcJvKCRqgQIQy47ZDLH038B2Pf0IImS+lFLa5m4Ed4SDoU0UcfqDsdtknXyrSBTIXCRhQTB9dK4VovOjVQCSGoobPk4X1eO/XHFAA+VpLUwmfIFrhSaJzBHEy1j4Io5qibHk083JgfLkzlav5dACEfZCIcPFyOigUd4+B4JUaALY3pathykcevQH82cCt27VofNB5pppkOYVvNw8BZ9uj/lBTg0d2/QnI1sIci/BP+XFn1mFRrrexFOgILYoxUaaGDkIYOjfTCUuNictRscJXTItdbIbWwlHMmiDEU5UQM+kjvkIHkbE9Oap3FHFFHhmLtvpIUewbX9lZNxMVmutbtImMRmzmraHxgbZo8k+lIp8JwPZE/KLXfvTyBLm6+KqVFNrB/q6eKuHqPIHppgmlIo3xHXdiJe0D5pjmHLdwOBrUlGcFRZl06bnJFsCtwnmNufx8AcDFvtDJLXYcL++7GbdcZHgsT0f1C89qAhv7te++UFXCHg33YvbPWxvjgsbKdNlqxq3sKYo5dbqdKTGYwoefJf+Vqj0rKzQqUVIqOPZ5AJvqfQJf+WGgsx8/JTMOxFSqfMp5sEAe+gg2H8ApMIpteJfB1HpT0xLJUZCLyrXGXsy2uOp1ZstnxqZo6tWmcUt3mcwQM03j5XV+dwoN9FOIrA1Tla60Q3jQz1yed0oXWvLaeKd4Mpz8y687dchNnpb4DOXAfdvSCticNE9vbtLhX/bfZWc=", // code 1
   "viQ4WynoExkZf25rH2coOhVGE5UJ9eM2ZJBMoU1CEgakV+XZznGMQh3FdG/Z7b1rcIhPYe4KpHVBYewEXImR4eBFwLbL466U93YfrRfIEWv/06A2X2mUEXIqEFbv7sjUPgnwQ24R5Q=="  // code 2
 ];
 
@@ -230,6 +241,8 @@ const IBAN_BLOBS = [
       const steps = document.getElementById("steps"), arcade = document.getElementById("arcade");
       if (steps) steps.insertAdjacentHTML("afterbegin", d.prog);
       if (arcade) { arcade.insertAdjacentHTML("afterbegin", d.bay); arcade.classList.add("three"); }
+      const br = document.getElementById("row-brunch");
+      if (br && d.rsvp) { br.insertAdjacentHTML("beforebegin", d.rsvp); if (typeof refresh === "function") refresh(); }
       const t = document.getElementById("t-lieux"); if (t) t.textContent = "Trois lieux, une belle journée.";
       const flag = document.createElement("i"); flag.id = "mairie-on"; flag.hidden = true; document.body.appendChild(flag);
     }
