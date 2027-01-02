@@ -10,8 +10,8 @@
 <meta property="og:description" content="Une journée pour célébrer l'amour, la famille et les belles histoires.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://odran92.github.io/mariage/mariage-margaux-odran/">
-<meta property="og:image" content="https://odran92.github.io/mariage/mariage-margaux-odran/photo-couple.jpg">
+<meta property="og:url" content="https://margauxetodran.github.io/">
+<meta property="og:image" content="https://margauxetodran.github.io/photo-couple.jpg">
 <meta property="og:image:alt" content="Margaux et Odran devant la fontaine à Rome">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 92V45a30 30 0 0 1 60 0v47z' fill='%23b99a63'/%3E%3C/svg%3E">
@@ -558,6 +558,18 @@
   /* écran d'entrée et pied de page : l'arche, motif du site */
   .gate-box { animation: fade 1.2s .1s both; }
   .gate-box::before { content: ""; display: block; width: 54px; height: 74px; margin: 0 auto 1.6rem; border: 1px solid var(--or-fonce); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: .8; }
+  /* écran du code : tout tient dans l'écran, le champ est visible sans défiler */
+  .gate { padding-block: clamp(.75rem, 3vh, 1.5rem); }
+  .gate-box { display: block; }
+  .gate-mono, .gate-msg { margin: 0; }
+  .gate-box::before { width: 40px; height: 54px; margin-bottom: clamp(.6rem, 2vh, 1.2rem); }
+  .gate-mono { font-size: clamp(1.2rem, 3vh, 1.6rem); }
+  .gate-names { font-size: clamp(2.4rem, min(9vw, 8vh), 4rem); margin-top: clamp(.6rem, 2vh, 1.2rem); }
+  .gate-date { margin-top: clamp(.6rem, 1.6vh, 1rem); }
+  .gate-box label { margin: clamp(1.2rem, 4vh, 2.2rem) 0 .8rem; font-size: clamp(1.05rem, 2.6vh, 1.3rem); }
+  .gate-box input { padding: .9rem; }
+  .gate-box .btn { margin-top: .8rem; padding-block: .95rem; }
+  .gate-msg { margin-top: .7rem; }
   footer::before { content: ""; display: block; width: 38px; height: 52px; margin: 0 auto 1.8rem; border: 1px solid var(--or); border-bottom: 0; border-radius: 999px 999px 0 0; opacity: .85; }
 
   /* apparition douce au défilement (activée par le script, désactivée si mouvement réduit) */
@@ -621,7 +633,7 @@
       <p class="hero-place">Le 18 septembre 2027, à Orléans</p>
       <p class="cal"><span>Ajouter à mon agenda</span>
         <a href="mariage-margaux-odran.ics" download>Apple / Outlook</a>
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20de%20Margaux%20%26%20Odran&amp;dates=20270918/20270919&amp;location=Domaine%20de%20la%20Fontaine%2C%201379%20rue%20de%20la%20Reine%20Blanche%2C%2045160%20Olivet&amp;details=Mariage%20de%20Margaux%20%26%20Odran.%20Les%20horaires%20pr%C3%A9cis%20seront%20communiqu%C3%A9s%20prochainement.%20Plus%20d%27infos%20%3A%20https%3A//odran92.github.io/mariage/mariage-margaux-odran/" target="_blank" rel="noopener">Google Agenda</a>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20de%20Margaux%20%26%20Odran&amp;dates=20270918/20270919&amp;location=Domaine%20de%20la%20Fontaine%2C%201379%20rue%20de%20la%20Reine%20Blanche%2C%2045160%20Olivet&amp;details=Mariage%20de%20Margaux%20%26%20Odran.%20Les%20horaires%20pr%C3%A9cis%20seront%20communiqu%C3%A9s%20prochainement.%20Plus%20d%27infos%20%3A%20https%3A//margauxetodran.github.io/" target="_blank" rel="noopener">Google Agenda</a>
       </p>
     </div>
 
@@ -673,6 +685,18 @@
               <label for="oui">Avec grand plaisir</label>
               <input type="radio" id="non" name="presence" value="Non">
               <label for="non">Je ne pourrai pas venir</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field" id="row-brunch" hidden>
+          <fieldset style="gap:0">
+            <legend>Nous rejoindrez-vous pour le brunch du lendemain&#8239;?</legend>
+            <div class="choices">
+              <input type="radio" id="brunch-oui" name="brunch" value="Oui">
+              <label for="brunch-oui">Avec plaisir</label>
+              <input type="radio" id="brunch-non" name="brunch" value="Non">
+              <label for="brunch-non">Non, merci</label>
             </div>
           </fieldset>
         </div>
@@ -998,6 +1022,6 @@
 <script src="carte.js?v=1" defer></script>
 <script src="souvenirs-config.js?v=2" defer></script>
 <script src="souvenirs.js?v=2" defer></script>
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=8" defer></script>
 </body>
 </html>
