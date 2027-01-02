@@ -605,12 +605,10 @@
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav aria-label="Navigation principale">
     <ul id="menu">
-      <li><a href="#histoire">Notre histoire</a></li>
       <li><a href="#programme">Le grand jour</a></li>
       <li><a href="#lieux">Les lieux</a></li>
       <li><a href="#dormir">Où dormir ?</a></li>
       <li><a href="#cagnotte">Cagnotte</a></li>
-      <li><a href="#souvenirs">Souvenirs</a></li>
       <li><a href="#infos">Informations</a></li>
       <li><a class="cta" href="#rsvp">Répondre</a></li>
     </ul>
@@ -754,67 +752,41 @@
   </div>
 </section>
 
-<!-- ============ HISTOIRE ============ -->
-<section class="story" id="histoire" aria-labelledby="t-histoire">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Notre histoire</p>
-      <h2 class="h2" id="t-histoire">Notre plus belle histoire s’écrit <em>avec vous</em></h2>
-      <div class="path">
-        <div>
-          <time datetime="2024-12-30">30 décembre 2024</time>
-          <span>Rome, la demande en mariage</span>
-        </div>
-        <div>
-          <time datetime="2027-09-18">18 septembre 2027</time>
-          <span>Orléans, le grand jour</span>
-        </div>
-      </div>
-    </div>
-    <div>
-      <p>Des premiers instants partagés à notre demande en mariage à Rome, le 30 décembre 2024, notre histoire nous a conduits à ce merveilleux rendez-vous.</p>
-      <p>Le 18 septembre 2027, nous serons heureux de tourner une nouvelle page, entourés des personnes que nous aimons.</p>
-      <p class="sign">Margaux &amp; Odran</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ PROGRAMME ============ -->
 <section class="prog" id="programme" aria-labelledby="t-prog">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Le grand jour</p>
       <h2 class="h2" id="t-prog">Le programme de notre journée</h2>
-      <p>Les horaires précis seront ajoutés prochainement.</p>
     </div>
     <ol class="steps" id="steps">
       <!-- cérémonie civile : affichée seulement avec le code « mairie » -->
       <li>
-        <span class="when">Horaire à venir</span>
+        <span class="when">15h30</span>
         <div>
           <h3>La cérémonie religieuse</h3>
           <p>Église Saint-Marceau, Orléans.</p>
         </div>
       </li>
       <li>
-        <span class="when">Horaire à venir</span>
+        <span class="when">18h00</span>
         <div>
           <h3>Le cocktail</h3>
           <p>Retrouvons-nous autour d’un verre au Domaine de la Fontaine.</p>
         </div>
       </li>
       <li>
-        <span class="when">Horaire à venir</span>
+        <span class="when">20h00</span>
         <div>
           <h3>Le dîner</h3>
           <p>Un moment gourmand et convivial à partager ensemble.</p>
         </div>
       </li>
       <li>
-        <span class="when">Horaire à venir</span>
+        <span class="when">22h30</span>
         <div>
           <h3>La soirée</h3>
-          <p>Place à la fête et à la piste de danse !</p>
+          <p>Place à la fête et à la piste de danse, jusqu’au bout de la nuit&#8239;!</p>
         </div>
       </li>
     </ol>
@@ -908,49 +880,6 @@
   </div>
 </section>
 
-<!-- ============ SOUVENIRS ============ -->
-<section class="memo" id="souvenirs" aria-labelledby="t-souvenirs">
-  <div class="wrap">
-    <div class="memo-head">
-      <p class="memo-eyebrow">Partagez vos photos et vidéos</p>
-      <h2 class="h2" id="t-souvenirs">Nos plus beaux <em>souvenirs</em></h2>
-      <div class="memo-text">
-        <p>Un sourire volé, une danse improvisée, un fou rire, un instant inoubliable…</p>
-        <p>Vous avez immortalisé un moment de notre mariage ? Partagez-le avec nous !</p>
-        <p>Grâce à vous, nous pourrons revivre cette journée à travers vos regards et conserver tous ces précieux souvenirs.</p>
-      </div>
-    </div>
-
-    <div class="memo-cta">
-      <a class="memo-btn" id="memo-photos" href="https://script.google.com/macros/s/AKfycbxEStrasQHw445A9FM4XHJJfkA3N4Trd06Owk91qSpOPOxb6KfwoAD-XXqZoxCtGqpxkg/exec" target="_blank" rel="noopener"><span>Partager mes souvenirs</span><i aria-hidden="true">→</i></a>
-      <p class="memo-sub">Photos &amp; vidéos · qualité d’origine · espace privé</p>
-    </div>
-
-    <input type="file" id="memo-input" accept="image/*,.heic,.heif" multiple hidden>
-
-    <div class="memo-panel" id="memo-panel" hidden aria-live="polite">
-      <p class="memo-summary" id="memo-summary"></p>
-      <div class="memo-actions">
-        <button type="button" class="btn" id="memo-send" hidden>Envoyer mes souvenirs</button>
-        <button type="button" class="memo-link" id="memo-pick">Choisir d’autres photos</button>
-      </div>
-      <div class="memo-bar" id="memo-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="memo-bar-fill"></span></div>
-      <p class="memo-status" id="memo-status"></p>
-      <p class="memo-warn" id="memo-warn" hidden>Gardez cette page ouverte et l’écran allumé jusqu’à la fin de l’envoi.</p>
-      <button type="button" class="btn" id="memo-retry" hidden>Réessayer</button>
-      <p class="memo-done" id="memo-done" hidden></p>
-      <button type="button" class="memo-link" id="memo-again" hidden>Ajouter d’autres photos</button>
-      <ul class="memo-list" id="memo-list"></ul>
-    </div>
-
-    <div class="memo-test" id="memo-test" hidden>
-      <p><strong>Mode test</strong> (réservé aux mariés)</p>
-      <button type="button" class="btn" id="memo-test-run">Lancer le test d’envoi</button>
-      <div id="memo-test-out"></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ INFOS ============ -->
 <section class="faq" id="infos" aria-labelledby="t-infos">
   <div class="wrap">
@@ -1020,8 +949,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="hebergements.js?v=1" defer></script>
 <script src="carte.js?v=1" defer></script>
-<script src="souvenirs-config.js?v=2" defer></script>
-<script src="souvenirs.js?v=2" defer></script>
-<script src="script.js?v=8" defer></script>
+<script src="script.js?v=9" defer></script>
 </body>
 </html>
